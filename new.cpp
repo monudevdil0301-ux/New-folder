@@ -313,117 +313,270 @@
 // }
 
 
+// #include <iostream>
+// using namespace std;
+
+// class Node {
+// public:
+//     Node* next;
+//     int data;
+//     int priority;
+
+//     Node(int val, int pr) {
+//         data = val;
+//         priority = pr;
+//         next = NULL;
+//     }
+// };
+
+// class priorityqueue {
+// private:
+//     Node* front;
+
+// public:
+//     priorityqueue() {
+//         front = NULL;
+//     }
+
+//     bool isempty() {
+//         return front == NULL;
+//     }
+
+//     void enqueue(int val, int priority) {
+//         Node* newNode = new Node(val, priority);
+
+//         if (isempty()) {
+//             front = newNode;
+//         }
+//         else if (newNode->priority < front->priority) {
+//             newNode->next = front;
+//             front = newNode;
+//         }
+//         else {
+//             Node* temp = front;
+
+//             while (temp->next != NULL &&
+//                    temp->next->priority < newNode->priority) {
+//                 temp = temp->next;
+//             }
+
+//             newNode->next = temp->next;
+//             temp->next = newNode;
+//         }
+//     }
+
+//     void deleteElement() {
+//         if (isempty()) {
+//             cout << "Underflow\n";
+//             return;
+//         }
+
+//         Node* temp = front;
+//         front = front->next;
+
+//         cout << "Deleted value: " << temp->data << endl;
+//         cout << "Deleted priority: " << temp->priority << endl;
+
+//         delete temp;
+//     }
+
+//     void peek() {
+//         if (isempty()) {
+//             cout << "Underflow\n";
+//         }
+//         else {
+//             cout << "Value: " << front->data << endl;
+//             cout << "Priority: " << front->priority << endl;
+//         }
+//     }
+
+//     void display() {
+//         if (isempty()) {
+//             cout << "Underflow\n";
+//             return;
+//         }
+
+//         Node* temp = front;
+
+//         while (temp != NULL) {
+//             cout << temp->data << " -> " << temp->priority << endl;
+//             temp = temp->next;
+//         }
+//     }
+// };
+
+// int main() {
+//     priorityqueue q;
+
+//     q.enqueue(10, 3);
+//     q.enqueue(20, 1);
+//     q.enqueue(30, 2);
+//     q.enqueue(40, 4);
+
+//     cout << "Priority Queue:\n";
+//     q.display();
+
+//     cout << "\nPeek:\n";
+//     q.peek();
+
+//     cout << "\nDelete:\n";
+//     q.deleteElement();
+
+//     cout << "\nAfter deletion:\n";
+//     q.display();
+
+//     return 0;
+// }
+// #include <iostream>
+// #include <unordered_map>
+// using namespace std;
+
+// long long fibonacciMemo(int n, unordered_map<int, long long>& memo) {
+//     if (n <= 1) return n;
+
+//     if (memo.find(n) != memo.end()) {
+//         return memo[n];
+//     }
+
+//     long long result = fibonacciMemo(n - 1, memo) + fibonacciMemo(n - 2, memo);
+//     memo[n] = result;
+//     return result;
+// }
+
+// int main() {
+//     int n;
+//     cout << "Enter n: ";
+//     cin >> n;
+
+//     if (n < 0) {
+//         cout << "Invalid input. n must be >= 0." << endl;
+//         return 1;
+//     }
+
+//     unordered_map<int, long long> memo;
+//     cout << "Fibonacci(" << n << ") = " << fibonacciMemo(n, memo) << endl;
+//     return 0;
+// }
+
+
+// #include <iostream>
+// using namespace std;
+
+// int median(int a, int b, int c) {
+//     if ((a >= b && a <= c) || (a >= c && a <= b))
+//         return a;
+//     else if ((b >= a && b <= c) || (b >= c && b <= a))
+//         return b;
+//     else
+//         return c;
+// }
+
+// int partition(int arr[], int low, int high) {
+//     int mid = (low + high) / 2;
+
+//     // Choose median of first, middle and last
+//     int pivot = median(arr[low], arr[mid], arr[high]);
+
+//     int i = low;
+//     int j = high;
+
+//     while (i <= j) {
+//         while (arr[i] < pivot)
+//             i++;
+
+//         while (arr[j] > pivot)
+//             j--;
+
+//         if (i <= j) {
+//             swap(arr[i], arr[j]);
+//             i++;
+//             j--;
+//         }
+//     }
+
+//     return i;
+// }
+
+// void quickSort(int arr[], int low, int high) {
+//     if (low >= high)
+//         return;
+
+//     int index = partition(arr, low, high);
+
+//     quickSort(arr, low, index - 1);
+//     quickSort(arr, index, high);
+// }
+
+// int main() {
+//     int arr[] = {10, 7, 8, 9, 1, 5};
+//     int n = 6;
+
+//     quickSort(arr, 0, n - 1);
+
+//     cout << "Sorted array: ";
+
+//     for (int i = 0; i < n; i++)
+//         cout << arr[i] << " ";
+
+//     return 0;
+// }
 #include <iostream>
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 
-class Node {
-public:
-    Node* next;
-    int data;
-    int priority;
+int partition(int arr[], int low, int high)
+{
+    int pivot = arr[high];
+    int i = low - 1;
 
-    Node(int val, int pr) {
-        data = val;
-        priority = pr;
-        next = NULL;
-    }
-};
-
-class priorityqueue {
-private:
-    Node* front;
-
-public:
-    priorityqueue() {
-        front = NULL;
-    }
-
-    bool isempty() {
-        return front == NULL;
-    }
-
-    void enqueue(int val, int priority) {
-        Node* newNode = new Node(val, priority);
-
-        if (isempty()) {
-            front = newNode;
-        }
-        else if (newNode->priority < front->priority) {
-            newNode->next = front;
-            front = newNode;
-        }
-        else {
-            Node* temp = front;
-
-            while (temp->next != NULL &&
-                   temp->next->priority < newNode->priority) {
-                temp = temp->next;
-            }
-
-            newNode->next = temp->next;
-            temp->next = newNode;
+    for (int j = low; j < high; j++)
+    {
+        if (arr[j] <= pivot)
+        {
+            i++;
+            swap(arr[i], arr[j]);
         }
     }
 
-    void deleteElement() {
-        if (isempty()) {
-            cout << "Underflow\n";
-            return;
-        }
+    swap(arr[i + 1], arr[high]);
+    return i + 1;
+}
 
-        Node* temp = front;
-        front = front->next;
+int randomizedPartition(int arr[], int low, int high)
+{
+    int randomIndex = low + rand() % (high - low + 1);
 
-        cout << "Deleted value: " << temp->data << endl;
-        cout << "Deleted priority: " << temp->priority << endl;
+    // Put random pivot at the end
+    swap(arr[randomIndex], arr[high]);
 
-        delete temp;
+    return partition(arr, low, high);
+}
+
+void randomizedQuickSort(int arr[], int low, int high)
+{
+    if (low < high)
+    {
+        int pivot = randomizedPartition(arr, low, high);
+
+        randomizedQuickSort(arr, low, pivot - 1);
+        randomizedQuickSort(arr, pivot + 1, high);
     }
+}
 
-    void peek() {
-        if (isempty()) {
-            cout << "Underflow\n";
-        }
-        else {
-            cout << "Value: " << front->data << endl;
-            cout << "Priority: " << front->priority << endl;
-        }
-    }
+int main()
+{
+    int arr[] = {10, 7, 8, 9, 1, 5};
+    int n = 6;
 
-    void display() {
-        if (isempty()) {
-            cout << "Underflow\n";
-            return;
-        }
+    srand(time(0));
 
-        Node* temp = front;
+    randomizedQuickSort(arr, 0, n - 1);
 
-        while (temp != NULL) {
-            cout << temp->data << " -> " << temp->priority << endl;
-            temp = temp->next;
-        }
-    }
-};
+    cout << "Sorted array: ";
 
-int main() {
-    priorityqueue q;
-
-    q.enqueue(10, 3);
-    q.enqueue(20, 1);
-    q.enqueue(30, 2);
-    q.enqueue(40, 4);
-
-    cout << "Priority Queue:\n";
-    q.display();
-
-    cout << "\nPeek:\n";
-    q.peek();
-
-    cout << "\nDelete:\n";
-    q.deleteElement();
-
-    cout << "\nAfter deletion:\n";
-    q.display();
+    for (int i = 0; i < n; i++)
+        cout << arr[i] << " ";
 
     return 0;
 }
