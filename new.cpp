@@ -520,63 +520,114 @@
 
 //     return 0;
 // }
-#include <iostream>
-#include <cstdlib>
-#include <ctime>
-using namespace std;
+// #include <iostream>
+// #include <cstdlib>
+// #include <ctime>
+// using namespace std;
 
-int partition(int arr[], int low, int high)
-{
-    int pivot = arr[high];
-    int i = low - 1;
+// int partition(int arr[], int low, int high)
+// {
+//     int pivot = arr[high];
+//     int i = low - 1;
 
-    for (int j = low; j < high; j++)
-    {
-        if (arr[j] <= pivot)
-        {
-            i++;
-            swap(arr[i], arr[j]);
-        }
-    }
+//     for (int j = low; j < high; j++)
+//     {
+//         if (arr[j] <= pivot)
+//         {
+//             i++;
+//             swap(arr[i], arr[j]);
+//         }
+//     }
 
-    swap(arr[i + 1], arr[high]);
-    return i + 1;
-}
+//     swap(arr[i + 1], arr[high]);
+//     return i + 1;
+// }
 
-int randomizedPartition(int arr[], int low, int high)
-{
-    int randomIndex = low + rand() % (high - low + 1);
+// int randomizedPartition(int arr[], int low, int high)
+// {
+//     int randomIndex = low + rand() % (high - low + 1);
 
-    // Put random pivot at the end
-    swap(arr[randomIndex], arr[high]);
+//     // Put random pivot at the end
+//     swap(arr[randomIndex], arr[high]);
 
-    return partition(arr, low, high);
-}
+//     return partition(arr, low, high);
+// }
 
-void randomizedQuickSort(int arr[], int low, int high)
-{
-    if (low < high)
-    {
-        int pivot = randomizedPartition(arr, low, high);
+// void randomizedQuickSort(int arr[], int low, int high)
+// {
+//     if (low < high)
+//     {
+//         int pivot = randomizedPartition(arr, low, high);
 
-        randomizedQuickSort(arr, low, pivot - 1);
-        randomizedQuickSort(arr, pivot + 1, high);
-    }
-}
+//         randomizedQuickSort(arr, low, pivot - 1);
+//         randomizedQuickSort(arr, pivot + 1, high);
+//     }
+// }
 
-int main()
-{
-    int arr[] = {10, 7, 8, 9, 1, 5};
-    int n = 6;
+// int main()
+// {
+//     int arr[] = {10, 7, 8, 9, 1, 5};
+//     int n = 6;
 
-    srand(time(0));
+//     srand(time(0));
 
-    randomizedQuickSort(arr, 0, n - 1);
+//     randomizedQuickSort(arr, 0, n - 1);
 
-    cout << "Sorted array: ";
+//     cout << "Sorted array: ";
 
-    for (int i = 0; i < n; i++)
-        cout << arr[i] << " ";
+//     for (int i = 0; i < n; i++)
+//         cout << arr[i] << " ";
 
-    return 0;
+//     return 0;
+// }
+#include <bits/stdc++.h> 
+using namespace std; 
+
+class node { 
+public: 
+    int data; 
+    node* left; 
+    node* right; 
+    
+    node(int val){ 
+        data = val; 
+        left = nullptr;   
+        right = nullptr;  
+    } 
+}; 
+
+void preorder(node* root){ 
+    if(root == nullptr) return; 
+    cout << root->data << " "; 
+    preorder(root->left); 
+    preorder(root->right); 
+} 
+
+void inorder(node* root){ 
+    if(root == nullptr) return; 
+    inorder(root->left); 
+    cout << root->data << " "; 
+    inorder(root->right); 
+} 
+
+void postorder(node* root){ 
+    if(root == nullptr) return; 
+    postorder(root->left); 
+    postorder(root->right); 
+    cout << root->data << " "; 
+} 
+
+int main(){ 
+    
+    node* root = new node(10); 
+    root->left = new node(20); 
+    root->right = new node(30); 
+    root->left->left = new node(40); 
+    root->left->right = new node(50); 
+    
+    cout << "Preorder: "; preorder(root); cout << "\n";
+    cout << "Inorder: "; inorder(root); cout << "\n";
+    cout << "Postorder: "; postorder(root); cout << "\n";
+    
+    return 0; 
 }
